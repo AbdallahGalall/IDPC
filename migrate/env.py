@@ -6,6 +6,10 @@ from app.Core.database import Base,engine
 # Import all Models so SQLAlchemy registers their tables
 from app.Models.users import User
 from app.Models.jobs import Jobs
+from app.Models.documents import Document
+from app.Models.messages import Message
+from app.Models.conversations import Conversation
+from app.Models.message_source import MessageSource
 
 from alembic import context
 
@@ -42,7 +46,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option(settings.DATABASE_URL)
+    url = settings.DATABASE_URL
     context.configure(
         url=url,
         target_metadata=target_metadata,
